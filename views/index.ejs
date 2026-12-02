@@ -1,11 +1,25 @@
 <html>
   <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Home</title>
+    <link rel="stylesheet" href="/styles.css" />
   </head>
 
   <body>
-    <p><a href="/instruments">Instruments</a></p>
-    <p><a href="/categories">Categories</a></p>
-    <p><a href="/brands">Brands</a></p>
+    <%- include("header") %>
+
+    <main>
+      <div>
+        <p><a href="/instruments">Available Items</a></p>
+      </div>
+
+      <div>
+        <p><a href="/categories">Available Categories</a></p>
+      </div>
+
+      <div>
+        <p><a href="/brands">Available Brands</a></p>
+      </div>
+    </main>
   </body>
 </html>
