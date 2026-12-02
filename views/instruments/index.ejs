@@ -1,22 +1,42 @@
 <html>
   <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Instruments</title>
+    <link rel="stylesheet" href="/styles.css" />
   </head>
 
   <body>
-    <h1>Instruments</h1>
+    <%- include("../header") %>
 
-    <a href="/instruments/form">Create new instrument</a>
+    <main>
+      <table>
+        <caption>
+          Available instruments
+        </caption>
+        <tr>
+          <th>Name</th>
+          <th>Brand</th>
+          <th>Quantity</th>
+        </tr>
 
-    <ul>
-      <% instruments.forEach(instrument => { %>
-      <li>
-        <a href="/instruments/<%= instrument.id %>"><%= instrument.name %></a> |
-        <a href="/instruments/<%= instrument.id %>/edit">Edit</a>
-      </li>
-      <% }) %>
-    </ul>
+        <% instruments.forEach(instrument => { %>
+        <tr>
+          <td>
+            <i
+              ><a href="/instruments/<%= instrument.id %>"
+                ><%= instrument.name %></a
+              ></i
+            >
+          </td>
+          <td><%= instrument.brand_name %></td>
+          <td><%= instrument.quantity %></td>
+        </tr>
+        <% }) %>
+      </table>
 
-    <a href="/">Back</a>
+      <a href="/instruments/form">Create new instrument</a>
+
+      <a href="/">Go Back</a>
+    </main>
   </body>
 </html>
