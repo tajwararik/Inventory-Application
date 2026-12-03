@@ -69,3 +69,27 @@ td {
 tr:nth-child(2n + 3) {
   background-color: #f5a89a;
 }
+
+ul {
+  width: 100%;
+  list-style: none;
+  padding-inline: 3rem;
+}
+
+ul li {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+}
+
+li:nth-child(odd) {
+  background-color: #f5a89a;
+}
+
+ul li > a {
+  display: inline-block;
+}
+
+main > p {
+  font-weight: 600;
+}

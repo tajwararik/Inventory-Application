@@ -1,22 +1,29 @@
 <html>
   <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Brands</title>
+    <link rel="stylesheet" href="/styles.css" />
   </head>
 
   <body>
-    <h1>Brands</h1>
+    <%- include("../header") %>
 
-    <a href="/brands/form">Create new brand</a>
+    <main>
+      <p>Brands</p>
 
-    <ul>
-      <% brands.forEach(brand => { %>
-      <li>
-        <a href="/brands/<%= brand.id %>"><%= brand.name %></a> |
-        <a href="/brands/<%= brand.id %>/edit">Edit</a>
-      </li>
-      <% }) %>
-    </ul>
+      <ul>
+        <% brands.forEach(brand => { %>
+        <li>
+          <a href="/brands/<%= brand.id %>"><%= brand.name %></a>
 
-    <a href="/">Back</a>
+          <a href="/brands/<%= brand.id %>/edit">Edit</a>
+        </li>
+        <% }) %>
+      </ul>
+
+      <a href="/brands/form">Create new brand</a>
+
+      <a href="/">Go Back</a>
+    </main>
   </body>
 </html>
