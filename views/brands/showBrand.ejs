@@ -1,32 +1,55 @@
 <html>
   <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><%= brand.name %></title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/infoBrand-Category.css" />
   </head>
 
   <body>
-    <h1><%= brand.name %></h1>
-    <p><strong>Country: </strong><%= brand.country %></p>
+    <%- include("../header") %>
 
-    <h3>Instruments in <%= brand.name %> brand</h3>
+    <main>
+      <div>
+        <h2><%= brand.name %></h2>
+        <p><strong>Country: </strong><%= brand.country %></p>
 
-    <ul>
-      <% instruments.forEach(instrument => { %>
-      <li><%= instrument.name%></li>
-      <% }) %>
-    </ul>
+        <p>
+          <strong>
+            Instruments in
+            <%= brand.name %>
+            brand:
+          </strong>
+        </p>
 
-    <form
-      action="/brands/<%= brand.id%>/delete"
-      method="post"
-      style="display: inline"
-    >
-      <button
-        type="submit"
-        onclick="confirm('Do you want to delete <%= brand.name%>?')"
+        <% if(instruments.length === 0) { %>
+        <p class="empty-msg"><i>No instrument available</i></p>
+        <% } %>
+
+        <ol>
+          <% instruments.forEach(instrument => { %>
+          <li><%= instrument.name%></li>
+          <% }) %>
+        </ol>
+      </div>
+
+      <% if(instruments.length) { %>
+
+      <form
+        action="/brands/<%= brand.id%>/delete"
+        method="post"
+        style="display: inline"
       >
-        Delete
-      </button>
-    </form>
-    <a href="/brands">Back</a>
+        <button
+          type="submit"
+          onclick="confirm('Do you want to delete <%= brand.name%>?')"
+        >
+          Delete
+        </button>
+      </form>
+      <% } %>
+
+      <a href="/brands">Go Back</a>
+    </main>
   </body>
 </html>
