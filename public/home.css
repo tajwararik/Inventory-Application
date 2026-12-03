@@ -1,0 +1,15 @@
+main > div {
+  width: 200px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f5a89a;
+  border: 1px solid #000;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+div p > a {
+  text-decoration: none;
+}

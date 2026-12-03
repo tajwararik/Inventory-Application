@@ -1,0 +1,23 @@
+main > p {
+  font-weight: 600;
+}
+
+ul {
+  width: 100%;
+  list-style: none;
+  padding-inline: 3rem;
+}
+
+ul li {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+}
+
+li:nth-child(odd) {
+  background-color: #f5a89a;
+}
+
+ul li > a {
+  display: inline-block;
+}

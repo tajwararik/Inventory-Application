@@ -31,65 +31,6 @@ main {
   border-radius: 0.75rem;
 }
 
-main > div {
-  width: 200px;
-  height: 50px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #f5a89a;
-  border: 1px solid #000;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-div p > a {
-  text-decoration: none;
-}
-
 a {
   color: #000;
-}
-
-table {
-  width: 90%;
-  text-align: left;
-}
-
-caption {
-  font-weight: 600;
-  margin-bottom: 1rem;
-}
-
-th,
-td {
-  padding: 0.5rem;
-}
-
-tr:nth-child(2n + 3) {
-  background-color: #f5a89a;
-}
-
-ul {
-  width: 100%;
-  list-style: none;
-  padding-inline: 3rem;
-}
-
-ul li {
-  display: flex;
-  justify-content: space-between;
-  padding: 1rem;
-}
-
-li:nth-child(odd) {
-  background-color: #f5a89a;
-}
-
-ul li > a {
-  display: inline-block;
-}
-
-main > p {
-  font-weight: 600;
 }
