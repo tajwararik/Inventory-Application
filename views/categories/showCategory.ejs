@@ -22,6 +22,10 @@
           </strong>
         </p>
 
+        <% if(instruments.length === 0) { %>
+        <p class="empty-msg"><i>No instrument available</i></p>
+        <% } %>
+
         <ol>
           <% instruments.forEach(instrument => { %>
           <li><%= instrument.name%></li>
@@ -36,7 +40,9 @@
       >
         <button
           type="submit"
-          onclick="confirm('Do you want to delete <%= category.name%>?')"
+          onclick="
+            return confirm('Do you want to delete <%= category.name%>?');
+          "
         >
           Delete
         </button>
