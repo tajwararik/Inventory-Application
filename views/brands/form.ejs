@@ -1,34 +1,40 @@
 <html>
   <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Form</title>
+    <link rel="stylesheet" href="/styles.css" />
   </head>
 
   <body>
-    <h1>Create a new brand</h1>
+    <%- include("../header") %>
 
-    <form action="/brands" method="post">
-      <label for="name">Name:</label>
-      <input
-        type="text"
-        id="name"
-        name="name"
-        placeholder="Enter brand name"
-        required
-      />
-      <br /><br />
+    <main>
+      <h2>Create a new brand</h2>
 
-      <label for="country">Country: </label>
-      <input
-        type="text"
-        id="country"
-        name="country"
-        placeholder="Enter county"
-      />
-      <br /><br />
+      <form action="/brands" method="post">
+        <label for="name">Name:</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Enter brand name"
+          required
+        />
+        <br /><br />
 
-      <button type="submit">Submit</button>
-    </form>
+        <label for="country">Country: </label>
+        <input
+          type="text"
+          id="country"
+          name="country"
+          placeholder="Enter country"
+        />
+        <br /><br />
 
-    <a href="/brands">Back</a>
+        <button type="submit">Submit</button>
+      </form>
+
+      <a href="/brands">Go Back</a>
+    </main>
   </body>
 </html>

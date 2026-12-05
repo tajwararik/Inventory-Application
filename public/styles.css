@@ -34,3 +34,21 @@ main {
 a {
   color: #000;
 }
+
+button {
+  font-size: 0.8rem;
+  background-color: #f5a89a;
+  padding: 6px 12px;
+  border: 1px solid #000;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 3px 3px 7px 1px rgba(0, 0, 0, 0.5);
+}
+
+input,
+textarea {
+  font-size: 0.85rem;
+  padding: 0.5rem;
+  border: 1px solid #f5a89a;
+  border-radius: 0.5rem;
+}
