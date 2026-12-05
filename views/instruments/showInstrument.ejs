@@ -1,31 +1,42 @@
 <html>
   <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><%= instrument.name %></title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/display-info.css" />
   </head>
 
   <body>
-    <h1><%= instrument.name %></h1>
-    <p><strong>Category: </strong><%= instrument.category_name%></p>
-    <p><strong>Brand: </strong><%= instrument.brand_name%></p>
-    <p><strong>Quantity: </strong><%= instrument.quantity%></p>
-    <p><strong>Price: </strong><%= instrument.price%></p>
-    <p><strong>Condition: </strong><%= instrument.condition%></p>
-    <% if(instrument.serial_number) { %>
-    <p><strong>Serial Number: </strong><%= instrument.serial_number%></p>
-    <% } %>
+    <%- include("../header") %>
 
-    <form
-      action="/instruments/<%= instrument.id%>/delete"
-      method="post"
-      style="display: inline"
-    >
-      <button
-        type="submit"
-        onclick="confirm('Do you want to delete <%= instrument.name%>?')"
+    <main>
+      <div>
+        <h2><%= instrument.name %></h2>
+        <p><strong>Category: </strong><%= instrument.category_name%></p>
+        <p><strong>Brand: </strong><%= instrument.brand_name%></p>
+        <p><strong>Quantity: </strong><%= instrument.quantity%></p>
+        <p><strong>Price: </strong><%= instrument.price%></p>
+        <p><strong>Condition: </strong><%= instrument.condition%></p>
+        <% if(instrument.serial_number) { %>
+        <p><strong>Serial Number: </strong><%= instrument.serial_number%></p>
+        <% } %>
+      </div>
+
+      <form
+        action="/instruments/<%= instrument.id%>/delete"
+        method="post"
+        style="display: inline"
       >
-        Delete
-      </button>
-    </form>
-    <a href="/instruments">Back</a>
+        <button
+          type="submit"
+          onclick="
+            return confirm('Do you want to delete <%= instrument.name%>?');
+          "
+        >
+          Delete
+        </button>
+      </form>
+      <a href="/instruments">Back</a>
+    </main>
   </body>
 </html>
